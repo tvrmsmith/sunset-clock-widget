@@ -44,7 +44,7 @@ class ClockWidgetProvider : AppWidgetProvider() {
             ids.forEach { manager.updateAppWidget(it, views) }
         }
 
-        private fun buildViews(context: Context): RemoteViews {
+        internal fun buildViews(context: Context): RemoteViews {
             val views = RemoteViews(context.packageName, R.layout.widget_clock)
 
             val clockTap = activity(context, 1, clockIntent())

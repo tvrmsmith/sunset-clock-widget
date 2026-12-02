@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Debug-only: renders the widget over a sunset gradient so CI can screenshot it. -->
+        <activity
+            android:name="dev.sunsetclock.PreviewActivity"
+            android:exported="true" />
+    </application>
+</manifest>
