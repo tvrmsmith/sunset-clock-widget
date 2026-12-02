@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sunset Clock</string>
+    <string name="widget_description">Large clock, date, weather and next alarm. Tap each part to open its app.</string>
+</resources>
