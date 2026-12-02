@@ -44,7 +44,8 @@ class PreviewActivity : Activity() {
             WeatherStore.save(this, 0, true, "54°F")
         }
 
-        val views = ClockWidgetProvider.buildViews(this)
+        val style = intent.getStringExtra("widget") ?: "clock"
+        val views = if (style == "stacked") WidgetUpdater.buildStacked(this) else WidgetUpdater.buildClock(this)
         // Sample alarm line if the device has no alarm set.
         if (getSystemService(AlarmManager::class.java).nextAlarmClock == null) {
             views.setViewVisibility(R.id.alarm_group, View.VISIBLE)

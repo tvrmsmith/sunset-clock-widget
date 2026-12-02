@@ -40,7 +40,7 @@ jobs:
           gh release delete latest --yes --cleanup-tag || true
           gh release create latest app/build/outputs/apk/debug/app-debug.apk \
             --title "Latest build" \
-            --notes "Debug build of Sunset Clock. Download the APK and install it. preview.png is an emulator screenshot of the widget." \
+            --notes "Debug build of Sunset Clock. Download the APK and install it. preview-a.png and preview-b.png are emulator screenshots of the two widgets." \
             --target "$GITHUB_SHA"
 
       - name: Enable KVM
@@ -65,10 +65,14 @@ jobs:
           script: |
             adb install -r app/build/outputs/apk/debug/app-debug.apk
             adb shell pm grant dev.sunsetclock android.permission.ACCESS_COARSE_LOCATION
-            adb shell am start -n dev.sunsetclock/.PreviewActivity
+            adb shell am start -n dev.sunsetclock/.PreviewActivity --es widget clock
             sleep 12
-            adb shell screencap -p /sdcard/preview.png
-            adb pull /sdcard/preview.png preview.png
+            adb shell screencap -p /sdcard/preview-a.png
+            adb pull /sdcard/preview-a.png preview-a.png
+            adb shell am start -S -n dev.sunsetclock/.PreviewActivity --es widget stacked
+            sleep 8
+            adb shell screencap -p /sdcard/preview-b.png
+            adb pull /sdcard/preview-b.png preview-b.png
 
       # Fallback: Android 14 is lighter and more reliable on CI runners.
       - name: Emulator screenshot (Android 14 fallback)
@@ -85,20 +89,26 @@ jobs:
           script: |
             adb install -r app/build/outputs/apk/debug/app-debug.apk
             adb shell pm grant dev.sunsetclock android.permission.ACCESS_COARSE_LOCATION
-            adb shell am start -n dev.sunsetclock/.PreviewActivity
+            adb shell am start -n dev.sunsetclock/.PreviewActivity --es widget clock
             sleep 12
-            adb shell screencap -p /sdcard/preview.png
-            adb pull /sdcard/preview.png preview.png
+            adb shell screencap -p /sdcard/preview-a.png
+            adb pull /sdcard/preview-a.png preview-a.png
+            adb shell am start -S -n dev.sunsetclock/.PreviewActivity --es widget stacked
+            sleep 8
+            adb shell screencap -p /sdcard/preview-b.png
+            adb pull /sdcard/preview-b.png preview-b.png
 
       - name: Upload screenshot
         if: steps.shot37.outcome == 'success' || steps.shot34.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: widget-preview
-          path: preview.png
+          path: |
+            preview-a.png
+            preview-b.png
 
       - name: Attach screenshot to release
         if: (steps.shot37.outcome == 'success' || steps.shot34.outcome == 'success') && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release upload latest preview.png --clobber
+        run: gh release upload latest preview-a.png preview-b.png --clobber

@@ -47,7 +47,7 @@ class WeatherWorker(context: Context, params: WorkerParameters) : Worker(context
 
             val text = "$temp°" + if (fahrenheit) "F" else "C"
             WeatherStore.save(applicationContext, code, isDay, text)
-            ClockWidgetProvider.updateAll(applicationContext)
+            WidgetUpdater.updateAll(applicationContext)
             Result.success()
         } catch (e: Exception) {
             Result.retry()

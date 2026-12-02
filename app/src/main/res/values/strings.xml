@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Sunset Clock</string>
-    <string name="widget_description">Large clock, date, weather and next alarm. Tap each part to open its app.</string>
+    <string name="widget_label_a">Sunset Clock: Neon Thin</string>
+    <string name="widget_label_b">Sunset Clock: Stacked Giant</string>
+    <string name="widget_description">Thin gradient clock, date, weather and next alarm. Tap each part to open its app.</string>
+    <string name="widget_description_stacked">Giant stacked clock with date, weather and next alarm. Tap each part to open its app.</string>
 </resources>
