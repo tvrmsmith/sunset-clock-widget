@@ -46,7 +46,7 @@ class WeatherWorker(context: Context, params: WorkerParameters) : Worker(context
             val isDay = current.getInt("is_day") == 1
 
             val text = "$temp°" + if (fahrenheit) "F" else "C"
-            WeatherStore.save(applicationContext, iconFor(code, isDay), text)
+            WeatherStore.save(applicationContext, code, isDay, text)
             ClockWidgetProvider.updateAll(applicationContext)
             Result.success()
         } catch (e: Exception) {
@@ -74,20 +74,6 @@ class WeatherWorker(context: Context, params: WorkerParameters) : Worker(context
                 .setConstraints(constraints)
                 .build()
             WorkManager.getInstance(context).enqueue(request)
-        }
-
-        /** Maps WMO weather codes (used by Open-Meteo) to a colored emoji icon. */
-        fun iconFor(code: Int, isDay: Boolean): String = when (code) {
-            0 -> if (isDay) "☀️" else "🌙"          // clear
-            1 -> if (isDay) "🌤️" else "🌙"    // mostly clear
-            2 -> "⛅"                                               // partly cloudy
-            3 -> "☁️"                                         // overcast
-            45, 48 -> "🌫️"                              // fog
-            51, 53, 55, 56, 57 -> "🌦️"                  // drizzle
-            61, 63, 65, 66, 67, 80, 81, 82 -> "🌧️"      // rain
-            71, 73, 75, 77, 85, 86 -> "🌨️"              // snow
-            95, 96, 99 -> "⛈️"                                // thunderstorm
-            else -> "☁️"
         }
     }
 }

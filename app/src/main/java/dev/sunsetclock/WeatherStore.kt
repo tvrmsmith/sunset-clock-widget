@@ -6,20 +6,21 @@ import android.content.Context
 object WeatherStore {
     private const val PREFS = "sunset_clock"
 
-    data class Weather(val icon: String, val temp: String)
+    data class Weather(val code: Int, val isDay: Boolean, val temp: String)
 
-    fun save(context: Context, icon: String, temp: String) {
+    fun save(context: Context, code: Int, isDay: Boolean, temp: String) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
-            .putString("icon", icon)
+            .putInt("code", code)
+            .putBoolean("is_day", isDay)
             .putString("temp", temp)
             .apply()
     }
 
     fun read(context: Context): Weather? {
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        val icon = prefs.getString("icon", null) ?: return null
+        if (!prefs.contains("code")) return null
         val temp = prefs.getString("temp", null) ?: return null
-        return Weather(icon, temp)
+        return Weather(prefs.getInt("code", 0), prefs.getBoolean("is_day", true), temp)
     }
 
     fun saveLocation(context: Context, lat: Double, lon: Double) {

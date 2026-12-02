@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Horizon line: fades in and out, pink in the middle, like the sunset on the wallpaper. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="0"
+        android:centerColor="#FFFF4A6B"
+        android:endColor="#00FF8A1A"
+        android:startColor="#00FF2E7E" />
+</shape>

@@ -49,22 +49,25 @@ class ClockWidgetProvider : AppWidgetProvider() {
 
             val clockTap = activity(context, 1, clockIntent())
             views.setOnClickPendingIntent(R.id.clock, clockTap)
-            views.setOnClickPendingIntent(R.id.date, activity(context, 2, calendarIntent()))
+            views.setOnClickPendingIntent(R.id.date_group, activity(context, 2, calendarIntent()))
             views.setOnClickPendingIntent(R.id.weather_group, activity(context, 3, weatherIntent(context)))
 
             // Weather (cached by WeatherWorker)
             val weather = WeatherStore.read(context)
-            views.setTextViewText(R.id.weather_icon, weather?.icon ?: "☀️")
+            views.setImageViewResource(
+                R.id.weather_icon,
+                if (weather != null) WeatherIcons.forCode(weather.code, weather.isDay) else R.drawable.ic_wx_sun,
+            )
             views.setTextViewText(R.id.weather_temp, weather?.temp ?: "--")
 
             // Next alarm
             val alarmText = nextAlarmText(context)
             if (alarmText == null) {
-                views.setViewVisibility(R.id.alarm, View.GONE)
+                views.setViewVisibility(R.id.alarm_group, View.GONE)
             } else {
-                views.setViewVisibility(R.id.alarm, View.VISIBLE)
-                views.setTextViewText(R.id.alarm, "Alarm · $alarmText")
-                views.setOnClickPendingIntent(R.id.alarm, clockTap)
+                views.setViewVisibility(R.id.alarm_group, View.VISIBLE)
+                views.setTextViewText(R.id.alarm, alarmText)
+                views.setOnClickPendingIntent(R.id.alarm_group, clockTap)
             }
             return views
         }

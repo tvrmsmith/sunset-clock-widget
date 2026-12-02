@@ -35,20 +35,20 @@ class PreviewActivity : Activity() {
             holder,
             FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
-                (260 * density).toInt(),
+                (300 * density).toInt(),
             ).apply { topMargin = (120 * density).toInt() },
         )
 
         // Sample weather if nothing has been fetched yet.
         if (WeatherStore.read(this) == null) {
-            WeatherStore.save(this, WeatherWorker.iconFor(0, true), "54°F")
+            WeatherStore.save(this, 0, true, "54°F")
         }
 
         val views = ClockWidgetProvider.buildViews(this)
         // Sample alarm line if the device has no alarm set.
         if (getSystemService(AlarmManager::class.java).nextAlarmClock == null) {
-            views.setViewVisibility(R.id.alarm, View.VISIBLE)
-            views.setTextViewText(R.id.alarm, "Alarm · 8:45 AM")
+            views.setViewVisibility(R.id.alarm_group, View.VISIBLE)
+            views.setTextViewText(R.id.alarm, "8:45 AM")
         }
         holder.addView(views.apply(this, holder))
 
