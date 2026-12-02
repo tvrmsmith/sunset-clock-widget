@@ -49,9 +49,31 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
-      # Boots an emulator, installs the APK, opens the debug preview screen and screenshots it.
-      - name: Emulator screenshot
-        id: shot
+      # Boots an Android 17 (API 37) emulator, installs the APK, opens the debug
+      # preview screen and screenshots it. API 37 images need at least 4 GB of RAM.
+      - name: Emulator screenshot (Android 17)
+        id: shot37
+        continue-on-error: true
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 37
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          ram-size: 4096M
+          disable-animations: true
+          script: |
+            adb install -r app/build/outputs/apk/debug/app-debug.apk
+            adb shell pm grant dev.sunsetclock android.permission.ACCESS_COARSE_LOCATION
+            adb shell am start -n dev.sunsetclock/.PreviewActivity
+            sleep 12
+            adb shell screencap -p /sdcard/preview.png
+            adb pull /sdcard/preview.png preview.png
+
+      # Fallback: Android 14 is lighter and more reliable on CI runners.
+      - name: Emulator screenshot (Android 14 fallback)
+        id: shot34
+        if: steps.shot37.outcome != 'success'
         continue-on-error: true
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -69,14 +91,14 @@ jobs:
             adb pull /sdcard/preview.png preview.png
 
       - name: Upload screenshot
-        if: steps.shot.outcome == 'success'
+        if: steps.shot37.outcome == 'success' || steps.shot34.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: widget-preview
           path: preview.png
 
       - name: Attach screenshot to release
-        if: steps.shot.outcome == 'success' && github.ref == 'refs/heads/main'
+        if: (steps.shot37.outcome == 'success' || steps.shot34.outcome == 'success') && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh release upload latest preview.png --clobber
