@@ -47,7 +47,7 @@ class PreviewActivity : Activity() {
         val style = intent.getStringExtra("widget") ?: "clock"
         val views = when (style) {
             "stacked" -> WidgetUpdater.buildStacked(this)
-            "outfit250" -> WidgetUpdater.buildClock(this, Typefaces.outfit(this, 250))
+            "outfit250" -> WidgetUpdater.buildClock(this, Typefaces.azeret(this, 300))
             "outfit300" -> WidgetUpdater.buildClock(this, Typefaces.outfit(this, 300))
             else -> WidgetUpdater.buildClock(this)
         }

@@ -31,7 +31,7 @@ object WidgetUpdater {
     }
 
     /** Style A: one line of thin gradient digits with a pink glow. */
-    fun buildClock(context: Context, typeface: android.graphics.Typeface = Typefaces.outfit(context, 300)): RemoteViews {
+    fun buildClock(context: Context, typeface: android.graphics.Typeface = Typefaces.azeret(context, 200)): RemoteViews {
         val views = RemoteViews(context.packageName, R.layout.widget_clock)
         val bitmap = ClockRenderer.render(
             context,
@@ -41,6 +41,7 @@ object WidgetUpdater {
             lineHeight = 1f,
             letterSpacingEm = 0f,
             glowDp = 14f,
+            gapEm = 0.27f,
         )
         views.setImageViewBitmap(R.id.clock_image, bitmap)
         WidgetCommon.bind(context, views)

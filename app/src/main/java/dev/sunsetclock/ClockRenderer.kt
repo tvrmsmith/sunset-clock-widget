@@ -45,6 +45,8 @@ object ClockRenderer {
      * @param lineHeight distance between baselines of consecutive lines, as a multiple of sizeDp
      * @param letterSpacingEm extra letter spacing in em (can be negative)
      * @param glowDp blur radius of the pink glow behind the digits, 0 for none
+     * @param gapEm when >= 0, a line like "06 11" is split at the space and drawn with this gap
+     *        (in em) instead of the font's own space width. Useful for monospace fonts.
      */
     fun render(
         context: Context,
@@ -54,6 +56,7 @@ object ClockRenderer {
         lineHeight: Float,
         letterSpacingEm: Float,
         glowDp: Float,
+        gapEm: Float = -1f,
     ): Bitmap {
         val density = context.resources.displayMetrics.density
         val sizePx = sizeDp * density
@@ -73,7 +76,7 @@ object ClockRenderer {
         val lineStep = sizePx * lineHeight
 
         var textWidth = 0f
-        for (line in lines) textWidth = maxOf(textWidth, paint.measureText(line))
+        for (line in lines) textWidth = maxOf(textWidth, lineWidth(paint, line, gapEm, sizePx))
 
         val width = (textWidth + pad * 2).toInt().coerceAtLeast(1)
         val height = (glyphHeight + lineStep * (lines.size - 1) + pad * 2).toInt().coerceAtLeast(1)
@@ -93,9 +96,33 @@ object ClockRenderer {
         val firstBaseline = pad - digits.top.toFloat()
         for ((index, line) in lines.withIndex()) {
             val y = firstBaseline + lineStep * index
-            if (glowPx > 0f) canvas.drawText(line, centerX, y, glowPaint)
-            canvas.drawText(line, centerX, y, paint)
+            if (gapEm >= 0f && line.contains(' ')) {
+                val (left, right) = line.split(' ', limit = 2)
+                val gap = gapEm * sizePx
+                val leftW = paint.measureText(left)
+                val rightW = paint.measureText(right)
+                val x0 = centerX - (leftW + gap + rightW) / 2f
+                paint.textAlign = Paint.Align.LEFT
+                glowPaint.textAlign = Paint.Align.LEFT
+                for ((text, x) in listOf(left to x0, right to x0 + leftW + gap)) {
+                    if (glowPx > 0f) canvas.drawText(text, x, y, glowPaint)
+                    canvas.drawText(text, x, y, paint)
+                }
+                paint.textAlign = Paint.Align.CENTER
+                glowPaint.textAlign = Paint.Align.CENTER
+            } else {
+                if (glowPx > 0f) canvas.drawText(line, centerX, y, glowPaint)
+                canvas.drawText(line, centerX, y, paint)
+            }
         }
         return bitmap
+    }
+
+    private fun lineWidth(paint: Paint, line: String, gapEm: Float, sizePx: Float): Float {
+        if (gapEm >= 0f && line.contains(' ')) {
+            val (left, right) = line.split(' ', limit = 2)
+            return paint.measureText(left) + gapEm * sizePx + paint.measureText(right)
+        }
+        return paint.measureText(line)
     }
 }
