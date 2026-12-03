@@ -13,7 +13,7 @@ def bez(p0,p1,p2,p3,n=40):
     return out
 
 def six():
-    stem=bez((0.47,0.03),(0.20,0.06),(0.02,0.30),(0.02,0.68))
+    stem=arc(0.50,0.68,0.48,0.66,180,271)
     bowl=arc(0.28,0.70,0.26,0.30,180,180+360)   # full loop starting at left
     return [stem, bowl]
 def rot180(strokes): return [[(CW-x,1-y) for x,y in s] for s in strokes]
