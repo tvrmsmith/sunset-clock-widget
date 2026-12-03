@@ -31,12 +31,12 @@ object WidgetUpdater {
     }
 
     /** Style A: one line of thin gradient digits with a pink glow. */
-    fun buildClock(context: Context): RemoteViews {
+    fun buildClock(context: Context, typeface: android.graphics.Typeface = Typefaces.robotoRegular()): RemoteViews {
         val views = RemoteViews(context.packageName, R.layout.widget_clock)
         val bitmap = ClockRenderer.render(
             context,
             ClockRenderer.timeLines(context, stacked = false),
-            Typefaces.robotoRegular(),
+            typeface,
             sizeDp = 120f,
             lineHeight = 1f,
             letterSpacingEm = 0f,

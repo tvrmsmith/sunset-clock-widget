@@ -7,7 +7,7 @@ APK=app/build/outputs/apk/debug/app-debug.apk
 adb install -r "$APK" || exit 1
 adb shell pm grant dev.sunsetclock android.permission.ACCESS_COARSE_LOCATION
 adb logcat -c
-for w in clock:a stacked:b; do
+for w in clock:a stacked:b outfit250:c outfit300:d; do
   style=${w%%:*}; tag=${w##*:}
   adb shell am force-stop dev.sunsetclock
   adb shell am start -W -n dev.sunsetclock/.PreviewActivity --es widget "$style"

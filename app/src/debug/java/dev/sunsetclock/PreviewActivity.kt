@@ -45,7 +45,12 @@ class PreviewActivity : Activity() {
         }
 
         val style = intent.getStringExtra("widget") ?: "clock"
-        val views = if (style == "stacked") WidgetUpdater.buildStacked(this) else WidgetUpdater.buildClock(this)
+        val views = when (style) {
+            "stacked" -> WidgetUpdater.buildStacked(this)
+            "outfit250" -> WidgetUpdater.buildClock(this, Typefaces.outfit(this, 250))
+            "outfit300" -> WidgetUpdater.buildClock(this, Typefaces.outfit(this, 300))
+            else -> WidgetUpdater.buildClock(this)
+        }
         // Sample alarm line if the device has no alarm set.
         if (getSystemService(AlarmManager::class.java).nextAlarmClock == null) {
             views.setViewVisibility(R.id.alarm_group, View.VISIBLE)
