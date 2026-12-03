@@ -47,8 +47,8 @@ class PreviewActivity : Activity() {
         val style = intent.getStringExtra("widget") ?: "clock"
         val views = when (style) {
             "stacked" -> WidgetUpdater.buildStacked(this)
-            "outfit250" -> WidgetUpdater.buildClock(this, Typefaces.azeret(this, 300))
-            "outfit300" -> WidgetUpdater.buildClock(this, Typefaces.outfit(this, 300))
+            "outfit250" -> WidgetUpdater.buildClock(this, 0.21f)
+            "outfit300" -> WidgetUpdater.buildClockText(this, Typefaces.azeret(this, 200))
             else -> WidgetUpdater.buildClock(this)
         }
         // Sample alarm line if the device has no alarm set.

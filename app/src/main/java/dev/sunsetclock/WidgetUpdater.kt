@@ -30,8 +30,17 @@ object WidgetUpdater {
             manager.getAppWidgetIds(ComponentName(context, StackedWidgetProvider::class.java)).isNotEmpty()
     }
 
-    /** Style A: one line of thin gradient digits with a pink glow. */
-    fun buildClock(context: Context, typeface: android.graphics.Typeface = Typefaces.azeret(context, 200)): RemoteViews {
+    /** Style A: hand-drawn neon outline digits (gradient edge, translucent fill) with a pink glow. */
+    fun buildClock(context: Context, strokeEm: Float = 0.17f): RemoteViews {
+        val views = RemoteViews(context.packageName, R.layout.widget_clock)
+        val text = ClockRenderer.timeLines(context, stacked = false)[0]
+        views.setImageViewBitmap(R.id.clock_image, OutlineClock.render(context, text, strokeEm = strokeEm))
+        WidgetCommon.bind(context, views)
+        return views
+    }
+
+    /** Previous style A: gradient text in a font (kept for comparison previews). */
+    fun buildClockText(context: Context, typeface: android.graphics.Typeface): RemoteViews {
         val views = RemoteViews(context.packageName, R.layout.widget_clock)
         val bitmap = ClockRenderer.render(
             context,
