@@ -18,6 +18,14 @@ def six():
     return [stem, bowl]
 def rot180(strokes): return [[(CW-x,1-y) for x,y in s] for s in strokes]
 
+def nine_diag(phi=35, cy=0.30, rx=0.27, ry=0.30, cx=0.28):
+    # round bowl; the tail leaves it tangentially and runs straight down-left to the baseline
+    p=math.radians(phi)
+    px,py=cx+rx*math.cos(p), cy+ry*math.sin(p)
+    dx,dy=-rx*math.sin(p), ry*math.cos(p)
+    t=(1.0-py)/dy
+    return [arc(cx,cy,rx,ry,phi,phi+360),[(px,py),(px+dx*t,1.0)]]
+
 G={}
 G['0']=[arc(0.28,0.28,0.28,0.28,180,360)+arc(0.28,0.72,0.28,0.28,0,180)+[(0.0,0.28)]]
 G['1']=[[(0.16,0.20),(0.40,0.0),(0.40,1.0)]]
@@ -25,10 +33,10 @@ G['2']=[arc(0.28,0.27,0.27,0.27,180,395)+[(0.02,1.0),(0.56,1.0)]]
 G['3']=[arc(0.27,0.26,0.25,0.25,200,450), [(0.15,0.50),(0.27,0.50)], arc(0.27,0.745,0.26,0.255,-90,150)]
 G['4']=[[(0.41,1.0),(0.41,0.0),(0.0,0.68),(0.56,0.68)]]
 G['5']=[[(0.50,0.0),(0.08,0.0),(0.05,0.44)]+arc(0.28,0.70,0.28,0.30,238,238+300-10)[0:]]
-G['6']=six()
+G['6']=rot180(nine_diag())
 G['7']=[[(0.02,0.0),(0.54,0.0),(0.20,1.0)]]
 G['8']=[arc(0.28,0.245,0.235,0.245,90,450), arc(0.28,0.745,0.26,0.255,-90,270)]
-G['9']=rot180(six())
+G['9']=nine_diag()
 
 SS=4
 def draw_text(text, size, stroke, gap, W, H, tracking=0.12):
