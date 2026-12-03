@@ -36,7 +36,7 @@ object WidgetUpdater {
         val bitmap = ClockRenderer.render(
             context,
             ClockRenderer.timeLines(context, stacked = false),
-            Typefaces.robotoLight(),
+            Typefaces.robotoRegular(),
             sizeDp = 120f,
             lineHeight = 1f,
             letterSpacingEm = 0f,

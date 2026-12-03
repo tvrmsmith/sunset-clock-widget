@@ -35,7 +35,8 @@ object ClockRenderer {
                 SimpleDateFormat("mm", locale).format(now),
             )
         } else {
-            listOf(SimpleDateFormat(if (is24) "H:mm" else "h:mm", locale).format(now))
+            // No colon: a plain space separates hour and minute.
+            listOf(SimpleDateFormat(if (is24) "H mm" else "h mm", locale).format(now))
         }
     }
 
